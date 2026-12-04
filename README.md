@@ -4,12 +4,6 @@ A beginner-friendly web app that checks a URL for common phishing signs and give
 
 Built with **Python, Flask, HTML, and CSS**. It never visits the URL. It only analyzes the text of the link, so it is safe to test with suspicious links.
 
-## Screenshots
-
-| Opening page | Safe | Suspicious | Likely phishing |
-|---|---|---|---|
-| ![Landing](screenshots/landing.png) | ![Safe](screenshots/safe.png) | ![Suspicious](screenshots/suspicious.png) | ![Phishing](screenshots/phishing.png) |
-
 ## Features
 
 - Animated opening page with a pop-out title
