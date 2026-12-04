@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Phishing URL Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="face">🛡️</div>
+        <h1>Phishing URL Detector</h1>
+        <p class="subtitle">Paste a link and I'll check if it looks fishy.</p>
+
+        <form method="POST">
+            <input type="text" name="url" placeholder="example.com/login" required>
+            <button type="submit">Check</button>
+        </form>
+
+        {% if history %}
+            <div class="history">
+                <h3>Recent scans</h3>
+                <ul>
+                    {% for item in history %}
+                        <li class="{{ item.level }}">
+                            <span class="dot"></span>
+                            <span class="h-url">{{ item.url }}</span>
+                            <span class="h-score">{{ item.score }}</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

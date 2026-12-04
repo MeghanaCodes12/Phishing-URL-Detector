@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>URL Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='landing.css') }}">
+</head>
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <main class="hero">
+        <div class="shield">🛡️</div>
+
+        <h1 class="title">
+            <span class="word">URL</span>
+            <span class="word">Detector</span>
+        </h1>
+
+        <p class="tagline">Paste a link and find out if it looks fishy.</p>
+
+        <a class="start-btn" href="{{ url_for('detector') }}">Start scanning</a>
+    </main>
+</body>
+</html>

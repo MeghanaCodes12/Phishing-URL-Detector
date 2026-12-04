@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap');
+
+/* ---------- Lavender dream base theme ---------- */
+:root {
+    --page-bg: #ece6ff;
+    --text: #3f2f7a;
+    --muted: #8f82c0;
+    --accent: #9b7fff;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: var(--page-bg);
+    color: var(--text);
+    margin: 0;
+}
+
+.container {
+    /* default (home page) colors; the levels below override these */
+    --card-bg: #ffffff;
+    --card-border: #d4c8ff;
+    --level-text: #3f2f7a;
+    --level-fill: #9b7fff;
+    --level-soft: #ece6ff;
+
+    max-width: 480px;
+    margin: 70px auto;
+    background: var(--card-bg);
+    border: 3px solid var(--card-border);
+    border-radius: 28px;
+    padding: 32px 28px;
+    text-align: center;
+    color: var(--level-text);
+}
+
+/* ---------- Result colors ---------- */
+.container.safe {
+    --card-bg: #effaf3;
+    --card-border: #b8e6cb;
+    --level-text: #245c3f;
+    --level-fill: #5cbf8a;
+    --level-soft: #cdeedb;
+}
+
+.container.warning {
+    --card-bg: #fff4e8;
+    --card-border: #ffd4b0;
+    --level-text: #6b3a14;
+    --level-fill: #ff9a5c;
+    --level-soft: #ffe3cc;
+}
+
+.container.danger {
+    --card-bg: #fff0f0;
+    --card-border: #ffb3b3;
+    --level-text: #8a1f33;
+    --level-fill: #ff6b7a;
+    --level-soft: #ffd6d9;
+}
+
+/* ---------- Text ---------- */
+h1 {
+    font-size: 26px;
+    margin: 0 0 6px;
+}
+
+.subtitle {
+    color: var(--muted);
+    margin: 0 0 22px;
+}
+
+.face {
+    font-size: 72px;
+    line-height: 1;
+    margin-bottom: 6px;
+}
+
+.scanned-url {
+    word-break: break-all;
+    opacity: 0.7;
+    font-size: 14px;
+}
+
+/* ---------- Form ---------- */
+form {
+    display: flex;
+    gap: 8px;
+}
+
+input {
+    flex: 1;
+    padding: 12px 18px;
+    border: 3px solid #d4c8ff;
+    border-radius: 30px;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--text);
+    outline: none;
+}
+
+input:focus {
+    border-color: var(--accent);
+}
+
+button {
+    padding: 12px 22px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #8466f0;
+}
+
+/* ---------- Result parts ---------- */
+.badge {
+    display: inline-block;
+    padding: 8px 22px;
+    border-radius: 30px;
+    background: var(--level-fill);
+    color: white;
+    font-weight: 700;
+    font-size: 18px;
+    margin: 10px 0;
+}
+
+.score {
+    margin: 6px 0 12px;
+}
+
+.bar {
+    height: 12px;
+    background: var(--level-soft);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.bar-fill {
+    height: 100%;
+    background: var(--level-fill);
+    border-radius: 8px;
+}
+
+.reasons {
+    text-align: left;
+    line-height: 1.8;
+    background: var(--level-soft);
+    border-radius: 18px;
+    padding: 14px 18px 14px 36px;
+}
+
+a {
+    display: inline-block;
+    margin-top: 22px;
+    color: var(--level-fill);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}

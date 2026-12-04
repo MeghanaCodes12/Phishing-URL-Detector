@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Scan Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container {{ level }}">
+
+        <div class="face">
+            {% if level == "safe" %}😊
+            {% elif level == "warning" %}😟
+            {% else %}😢
+            {% endif %}
+        </div>
+
+        <p class="scanned-url">{{ url }}</p>
+
+        <div class="badge">
+            {% if level == "safe" %}Looks safe!
+            {% elif level == "warning" %}Hmm, a bit suspicious
+            {% else %}Likely phishing
+            {% endif %}
+        </div>
+
+        <p class="score">Risk score: <strong>{{ score }}</strong> / 100</p>
+
+        <div class="bar">
+            <div class="bar-fill" style="width: {{ score }}%"></div>
+        </div>
+
+        {% if reasons %}
+            <ul class="reasons">
+                {% for reason in reasons %}
+                    <li>{{ reason }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No suspicious patterns found.</p>
+        {% endif %}
+
+        <a href="{{ url_for('detector') }}">&larr; Check another URL</a>
+    </div>
+</body>
+</html>
